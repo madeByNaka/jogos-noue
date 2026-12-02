@@ -184,11 +184,31 @@ html.popup-modo,.popup-modo body{background:transparent}
       '<div class="ticket-b"><small>código</small><code>' + c + '</code><button class="copiar" type="button" data-copiar="' + c + '">Copiar</button></div></div>';
   }
   function avisaLoja(msg) { try { window.parent.postMessage(msg, '*'); } catch (e) {} }
+  var SB = { u: 'https://zhdapckcsibmofworhjj.supabase.co', k: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpoZGFwY2tjc2libW9md29yaGpqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI2Mjg5ODYsImV4cCI6MjA4ODIwNDk4Nn0.tS9s-gazJVxGd6WPHk7nryPx9UAO0N-A-w60d3ICIvc' }, SESSAO = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+  var TESTE = /[?&]teste=1(&|$)/.test(location.search);
+  function registra(evento, cupom) {
+    if (!SB || TESTE || !window.fetch) return;
+    var q = new URLSearchParams(location.search);
+    var row = { jogo: JOGO, evento: evento, cupom: cupom || null, modo: POPUP ? 'popup' : 'link', sessao: SESSAO };
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { var v = q.get(k); if (v) row[k] = v.slice(0, 100); });
+    try {
+      fetch(SB.u + '/rest/v1/jogo_eventos', { method: 'POST', keepalive: true,
+        headers: { apikey: SB.k, Authorization: 'Bearer ' + SB.k, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify(row) }).catch(function () {});
+    } catch (e) {}
+  }
+  registra('abriu');
+  var jogou = false, resEl = document.getElementById('res');
+  if (resEl && window.MutationObserver) new MutationObserver(function () {
+    if (!jogou && resEl.querySelector('.ticket')) { jogou = true; registra('jogou'); }
+  }).observe(resEl, { childList: true });
   document.addEventListener('click', function (e) {
+    var u = e.target.closest('a.usar'), c = e.target.closest('[data-copiar]');
+    if (u) registra('usou', u.getAttribute('data-cupom'));
+    if (c) registra('copiou', c.getAttribute('data-copiar'));
     if (!POPUP) return;
-    var u = e.target.closest('a.usar');
     if (u) { e.preventDefault(); avisaLoja({ action: 'jogoCupom', cupom: u.getAttribute('data-cupom') }); return; }
-    if (e.target.closest('.fechar')) avisaLoja({ action: 'closeRoleta' });
+    if (e.target.closest('.fechar')) { registra('fechou'); avisaLoja({ action: 'closeRoleta' }); }
   });
   var toastT;
   function toast(m) { var el = $('#toast'); el.textContent = m; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { el.hidden = true; }, 2400); }

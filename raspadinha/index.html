@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Raspadinha da Nouê</title>
+<meta name="description" content="Raspe o cartão e libere 4 cupons pra usar na Nouê Cosméticos.">
+<meta name="robots" content="noai, noimageai">
+<meta name="theme-color" content="#00A341">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nouê Cosméticos">
+<meta property="og:title" content="Raspe e ganhe 4 cupons">
+<meta property="og:description" content="Raspe o cartão e libere 4 cupons pra usar na Nouê Cosméticos.">
+<meta property="og:url" content="https://madebynaka.github.io/jogos-noue/raspadinha/">
+<meta property="og:image" content="https://madebynaka.github.io/jogos-noue/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300A341'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-weight='700' font-size='18' fill='%23fff' text-anchor='middle'%3En%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* nx-pjmo0i1r */
+:root{
+  --verde:#00A341;--verde-escuro:#00752F;--verde-claro:#E0F4E8;
+  --tinta:#1A1A1A;--tinta-2:#4B5551;--linha:#DDE5E0;--fundo:#F3F6F4;--papel:#FFFFFF;
+  --f:"Satoshi","Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --nx-pjmo0i1r:0;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--f);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.wrap{max-width:420px;margin:0 auto;display:grid;gap:14px}
+.popup{background:var(--papel);border-radius:22px;box-shadow:0 1px 0 var(--linha),0 18px 40px -18px rgba(0,60,25,.28);overflow:hidden}
+.popup-cab{padding:16px 20px 0}
+.marca{font-weight:800;font-size:15px;letter-spacing:.02em}
+.marca b{color:var(--verde)}
+.jogo{padding:8px 20px 20px;display:grid;gap:14px}
+.jogo-tit{display:grid;gap:4px}
+h1{margin:0;font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.jogo-tit p{margin:0;color:var(--tinta-2)}
+
+.rasp{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;max-width:100%;background:var(--verde-claro)}
+.premio{position:absolute;inset:0;display:grid;place-items:center;align-content:center;text-align:center;gap:2px;padding:12px}
+.premio b{font-size:clamp(36px,10vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--verde-escuro)}
+.premio span{font-size:17px;font-weight:700}
+.rasp canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .45s ease}
+.rasp canvas.some{opacity:0;pointer-events:none}
+
+.btn{min-height:52px;padding:0 22px;border-radius:12px;border:0;font-weight:800;font-size:17px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:100%}
+.btn-linha{background:var(--papel);box-shadow:inset 0 0 0 1.5px var(--linha)}
+.btn-txt{background:none;border:0;padding:10px 4px;font-weight:700;font-size:15px;color:var(--tinta-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+.btn[hidden],.btn-txt[hidden]{display:none!important}
+.resultado{display:grid;gap:10px}
+.resultado[hidden]{display:none!important}
+.ticket{display:grid;grid-template-columns:minmax(0,1fr) 136px;align-items:center;border-radius:14px;
+  background:
+    radial-gradient(circle at 0 50%,var(--papel) 0 9px,transparent 10px) left/18px 100% no-repeat,
+    radial-gradient(circle at 100% 50%,var(--papel) 0 9px,transparent 10px) right/18px 100% no-repeat,
+    var(--verde-claro)}
+.ticket-a{padding:12px 10px 12px 22px;display:grid;gap:2px;min-width:0}
+.ticket-a b{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--verde-escuro)}
+.ticket-a b small{font-size:14px;letter-spacing:0;margin-left:2px}
+.ticket-a span{font-size:15px;font-weight:600}
+.ticket-b{padding:10px 18px 10px 10px;border-left:2px dashed rgba(0,117,47,.35);display:grid;gap:4px;justify-items:center;text-align:center}
+.ticket-b small{font-size:11px;font-weight:700;color:var(--tinta-2);text-transform:uppercase;letter-spacing:.06em}
+.ticket-b code{font-family:var(--f);font-weight:800;font-size:15px;letter-spacing:.04em}
+.usar{justify-self:start;display:inline-flex;align-items:center;min-height:36px;margin-top:6px;padding:0 14px;border-radius:999px;background:var(--verde-escuro);color:#fff;font-weight:800;font-size:14px;text-decoration:none}
+.usar:hover{background:#005E25}
+.usar:focus-visible,.rodape a:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.copiar{border:0;background:var(--papel);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700;cursor:pointer;min-height:36px}
+.aviso-cupom{margin:0;font-size:13px;color:var(--tinta-2)}
+.rodape{margin:0;text-align:center;font-size:13px;color:var(--tinta-2)}
+.rodape a{color:inherit;text-underline-offset:2px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tinta);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:15px;max-width:min(420px,calc(100vw - 32px));z-index:20;text-align:center}
+.toast[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.rasp canvas{transition:none}}
+</style>
+</head>
+<body>
+
+<main class="wrap" data-nx="nx-pjmo0i1r">
+  <div class="popup">
+    <div class="popup-cab"><span class="marca">nou<b>ê</b></span></div>
+    <div class="jogo">
+      <div class="jogo-tit">
+        <h1>Raspe e descubra</h1>
+        <p>Passe o dedo no cartão. Tem cupom pra todo mundo.</p>
+      </div>
+      <div class="rasp">
+        <div class="premio"><b>4 cupons</b><span>até R$ 80 OFF</span></div>
+        <canvas id="cv" aria-label="Área de raspar"></canvas>
+      </div>
+      <button class="btn btn-linha" id="revelar" type="button">Revelar sem raspar</button>
+      <div class="resultado" id="res" hidden></div>
+    </div>
+  </div>
+  <p class="rodape">© Nouê Cosméticos · <a href="https://nouecosmeticos.com.br/">nouecosmeticos.com.br</a></p>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+  var TIERS = [{ cod: 'MIMO10', pct: 10, min: 0 }, { cod: 'MIMO30', off: 30, min: 250 }, { cod: 'MIMO50', off: 50, min: 300 }, { cod: 'MIMO80', off: 80, min: 500 }];
+  var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s) { return document.querySelector(s); }
+  function reais(n) { return 'R$ ' + Number(n).toLocaleString('pt-BR', { maximumFractionDigits: 2 }); }
+  var JOGO = 'raspadinha', LOJA = 'https://nouecosmeticos.com.br/';
+  function valor(t) { return t.pct ? t.pct + '%' : reais(t.off); }
+  function regra(t) { return t.min ? 'em compras acima de ' + reais(t.min) : 'sem valor mínimo'; }
+  function linkLoja(c) {
+    var q = new URLSearchParams(location.search), u = new URLSearchParams({ cupom: c });
+    [['utm_source', 'jogo-cupom'], ['utm_medium', 'link'], ['utm_campaign', 'mimo'], ['utm_term', '']].forEach(function (p) {
+      var v = q.get(p[0]) || p[1]; if (v) u.set(p[0], v);
+    });
+    u.set('utm_content', JOGO);
+    return LOJA + '?' + u.toString();
+  }
+  function ticket(t) {
+    var c = t.cod;
+    return '<div class="ticket"><div class="ticket-a"><b>' + valor(t) + '<small> OFF</small></b><span>' + regra(t) + '</span>' +
+      '<a class="usar" href="' + linkLoja(c) + '">Usar na loja</a></div>' +
+      '<div class="ticket-b"><small>código</small><code>' + c + '</code><button class="copiar" type="button" data-copiar="' + c + '">Copiar</button></div></div>';
+  }
+  function pacote() { return TIERS.map(ticket).join('') + '<p class="aviso-cupom">Vale 1 cupom por compra. Use o que combina com o seu carrinho.</p>'; }
+  var toastT;
+  function toast(m) { var el = $('#toast'); el.textContent = m; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { el.hidden = true; }, 2400); }
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-copiar]'); if (!c) return;
+    var txt = c.getAttribute('data-copiar');
+    try { navigator.clipboard.writeText(txt).then(function () { c.textContent = 'Copiado'; setTimeout(function () { c.textContent = 'Copiar'; }, 1600); }, function () { toast('Código: ' + txt); }); }
+    catch (err) { toast('Código: ' + txt); }
+  });
+
+  var cv = $('#cv'), ctx = cv.getContext('2d'), fim = false, risca = false, ult = null, movs = 0;
+  function cobre() {
+    var box = cv.getBoundingClientRect(); if (!box.width) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(box.width * dpr); cv.height = Math.round(box.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalCompositeOperation = 'source-over';
+    var g = ctx.createLinearGradient(0, 0, box.width, box.height);
+    g.addColorStop(0, '#B9C6BE'); g.addColorStop(.45, '#E9EFEB'); g.addColorStop(.55, '#DCE4DF'); g.addColorStop(1, '#A9B8AF');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, box.width, box.height);
+    ctx.save(); ctx.globalAlpha = .18; ctx.fillStyle = '#00752F'; ctx.font = '800 13px "Plus Jakarta Sans", sans-serif';
+    for (var y = 14; y < box.height + 20; y += 26) for (var x = (y / 26 % 2) * 30 - 10; x < box.width; x += 60) ctx.fillText('nouê', x, y);
+    ctx.restore();
+    ctx.fillStyle = '#00752F'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '800 24px "Plus Jakarta Sans", sans-serif'; ctx.fillText('Raspe aqui', box.width / 2, box.height / 2 - 6);
+    ctx.font = '600 14px "Plus Jakarta Sans", sans-serif'; ctx.fillStyle = '#1A1A1A'; ctx.fillText('com o dedo ou o mouse', box.width / 2, box.height / 2 + 20);
+  }
+  function ponto(e) { var b = cv.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; }
+  function traco(a, b) {
+    ctx.globalCompositeOperation = 'destination-out'; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 46;
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x + .01, b.y + .01); ctx.stroke();
+  }
+  function raspado() {
+    var d = ctx.getImageData(0, 0, cv.width, cv.height).data, n = 0, z = 0;
+    for (var i = 3; i < d.length; i += 96) { n++; if (d[i] < 40) z++; }
+    return n ? z / n : 0;
+  }
+  function revela() {
+    if (fim) return; fim = true; risca = false;
+    cv.classList.add('some'); setTimeout(function () { cv.hidden = true; }, reduz ? 0 : 460);
+    $('#revelar').hidden = true;
+    var r = $('#res'); r.innerHTML = pacote(); r.hidden = false;
+  }
+  cv.addEventListener('pointerdown', function (e) {
+    if (fim) return; risca = true; ult = ponto(e);
+    try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+    traco(ult, ult); e.preventDefault();
+  });
+  cv.addEventListener('pointermove', function (e) {
+    if (!risca || fim) return; var p = ponto(e); traco(ult, p); ult = p;
+    if (++movs % 8 === 0 && raspado() > .5) revela();
+  });
+  function solta() { if (risca && !fim && raspado() > .5) revela(); risca = false; }
+  cv.addEventListener('pointerup', solta); cv.addEventListener('pointercancel', solta);
+  $('#revelar').addEventListener('click', revela);
+  window.addEventListener('resize', function () { if (!fim) cobre(); });
+  cobre();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!fim && movs === 0) cobre(); });
+})();
+</script>
+</body>
+</html>

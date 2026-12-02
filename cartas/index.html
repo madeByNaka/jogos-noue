@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cartas da Nouê</title>
+<meta name="description" content="Vire 3 cartas e libere 4 cupons pra usar na Nouê Cosméticos.">
+<meta name="robots" content="noai, noimageai">
+<meta name="theme-color" content="#00A341">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nouê Cosméticos">
+<meta property="og:title" content="Escolha 3 cartas e ganhe 4 cupons">
+<meta property="og:description" content="Vire 3 cartas e libere 4 cupons pra usar na Nouê Cosméticos.">
+<meta property="og:url" content="https://madebynaka.github.io/jogos-noue/cartas/">
+<meta property="og:image" content="https://madebynaka.github.io/jogos-noue/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300A341'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-weight='700' font-size='18' fill='%23fff' text-anchor='middle'%3En%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* nx-lf82iayj */
+:root{
+  --verde:#00A341;--verde-escuro:#00752F;--verde-claro:#E0F4E8;
+  --tinta:#1A1A1A;--tinta-2:#4B5551;--linha:#DDE5E0;--fundo:#F3F6F4;--papel:#FFFFFF;
+  --f:"Satoshi","Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --nx-lf82iayj:0;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--f);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.wrap{max-width:420px;margin:0 auto;display:grid;gap:14px}
+.popup{background:var(--papel);border-radius:22px;box-shadow:0 1px 0 var(--linha),0 18px 40px -18px rgba(0,60,25,.28);overflow:hidden}
+.popup-cab{padding:16px 20px 0}
+.marca{font-weight:800;font-size:15px;letter-spacing:.02em}
+.marca b{color:var(--verde)}
+.jogo{padding:8px 20px 20px;display:grid;gap:14px}
+.jogo-tit{display:grid;gap:4px}
+h1{margin:0;font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.jogo-tit p{margin:0;color:var(--tinta-2)}
+.status{font-weight:700;font-size:15px;color:var(--verde-escuro);min-height:22px}
+
+.grade{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;perspective:900px}
+.carta{appearance:none;border:0;padding:0;background:none;aspect-ratio:3/4;cursor:pointer;position:relative;border-radius:12px;max-width:100%}
+.carta:disabled{cursor:default}
+.carta-in{position:absolute;inset:0;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.carta.virada .carta-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;text-align:center}
+.verso{background:
+  radial-gradient(circle at 50% 50%,rgba(255,255,255,.22) 0 9px,transparent 10px),
+  repeating-linear-gradient(45deg,rgba(255,255,255,.09) 0 6px,transparent 6px 12px),
+  var(--verde);
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+.verso span{font-weight:800;font-size:12px;color:#fff;letter-spacing:.04em;transform:translateY(22px)}
+.frente{transform:rotateY(180deg);background:var(--papel);box-shadow:inset 0 0 0 2px var(--linha);align-content:center}
+.frente b{font-size:clamp(15px,4.4vw,19px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.frente small{font-size:11px;font-weight:700;color:var(--tinta-2)}
+.carta:not(:disabled):hover .verso{filter:brightness(1.06)}
+.carta.melhor .frente{background:var(--verde);box-shadow:none;color:#fff}
+.carta.melhor .frente small{color:#E8FFF0}
+
+.btn-txt{background:none;border:0;padding:10px 4px;font-weight:700;font-size:15px;color:var(--tinta-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+.resultado{display:grid;gap:10px}
+.resultado[hidden]{display:none!important}
+.ticket{display:grid;grid-template-columns:minmax(0,1fr) 136px;align-items:center;border-radius:14px;
+  background:
+    radial-gradient(circle at 0 50%,var(--papel) 0 9px,transparent 10px) left/18px 100% no-repeat,
+    radial-gradient(circle at 100% 50%,var(--papel) 0 9px,transparent 10px) right/18px 100% no-repeat,
+    var(--verde-claro)}
+.ticket-a{padding:12px 10px 12px 22px;display:grid;gap:2px;min-width:0}
+.ticket-a b{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--verde-escuro)}
+.ticket-a b small{font-size:14px;letter-spacing:0;margin-left:2px}
+.ticket-a span{font-size:15px;font-weight:600}
+.ticket-b{padding:10px 18px 10px 10px;border-left:2px dashed rgba(0,117,47,.35);display:grid;gap:4px;justify-items:center;text-align:center}
+.ticket-b small{font-size:11px;font-weight:700;color:var(--tinta-2);text-transform:uppercase;letter-spacing:.06em}
+.ticket-b code{font-family:var(--f);font-weight:800;font-size:15px;letter-spacing:.04em}
+.usar{justify-self:start;display:inline-flex;align-items:center;min-height:36px;margin-top:6px;padding:0 14px;border-radius:999px;background:var(--verde-escuro);color:#fff;font-weight:800;font-size:14px;text-decoration:none}
+.usar:hover{background:#005E25}
+.usar:focus-visible,.rodape a:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.copiar{border:0;background:var(--papel);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700;cursor:pointer;min-height:36px}
+.aviso-cupom{margin:0;font-size:13px;color:var(--tinta-2)}
+.rodape{margin:0;text-align:center;font-size:13px;color:var(--tinta-2)}
+.rodape a{color:inherit;text-underline-offset:2px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tinta);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:15px;max-width:min(420px,calc(100vw - 32px));z-index:20;text-align:center}
+.toast[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.carta-in{transition:none}}
+</style>
+</head>
+<body>
+
+<main class="wrap" data-nx="nx-lf82iayj">
+  <div class="popup">
+    <div class="popup-cab"><span class="marca">nou<b>ê</b></span></div>
+    <div class="jogo">
+      <div class="jogo-tit">
+        <h1>Escolha 3 cartas</h1>
+        <p>Cada carta que você vira libera um cupom. Na terceira, vem um de bônus.</p>
+      </div>
+      <div class="status" id="status" aria-live="polite">Faltam 3 cartas</div>
+      <div class="grade" id="grade"></div>
+      <div class="resultado" id="res" hidden></div>
+    </div>
+  </div>
+  <p class="rodape">© Nouê Cosméticos · <a href="https://nouecosmeticos.com.br/">nouecosmeticos.com.br</a></p>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+  var TIERS = [{ cod: 'MIMO10', pct: 10, min: 0 }, { cod: 'MIMO30', off: 30, min: 250 }, { cod: 'MIMO50', off: 50, min: 300 }, { cod: 'MIMO80', off: 80, min: 500 }];
+  var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s) { return document.querySelector(s); }
+  function reais(n) { return 'R$ ' + Number(n).toLocaleString('pt-BR', { maximumFractionDigits: 2 }); }
+  var JOGO = 'cartas', LOJA = 'https://nouecosmeticos.com.br/';
+  function valor(t) { return t.pct ? t.pct + '%' : reais(t.off); }
+  function regra(t) { return t.min ? 'em compras acima de ' + reais(t.min) : 'sem valor mínimo'; }
+  function linkLoja(c) {
+    var q = new URLSearchParams(location.search), u = new URLSearchParams({ cupom: c });
+    [['utm_source', 'jogo-cupom'], ['utm_medium', 'link'], ['utm_campaign', 'mimo'], ['utm_term', '']].forEach(function (p) {
+      var v = q.get(p[0]) || p[1]; if (v) u.set(p[0], v);
+    });
+    u.set('utm_content', JOGO);
+    return LOJA + '?' + u.toString();
+  }
+  function ticket(t) {
+    var c = t.cod;
+    return '<div class="ticket"><div class="ticket-a"><b>' + valor(t) + '<small> OFF</small></b><span>' + regra(t) + '</span>' +
+      '<a class="usar" href="' + linkLoja(c) + '">Usar na loja</a></div>' +
+      '<div class="ticket-b"><small>código</small><code>' + c + '</code><button class="copiar" type="button" data-copiar="' + c + '">Copiar</button></div></div>';
+  }
+  function pacote() { return TIERS.map(ticket).join('') + '<p class="aviso-cupom">Vale 1 cupom por compra. Use o que combina com o seu carrinho.</p>'; }
+  var toastT;
+  function toast(m) { var el = $('#toast'); el.textContent = m; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { el.hidden = true; }, 2400); }
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-copiar]'); if (!c) return;
+    var txt = c.getAttribute('data-copiar');
+    try { navigator.clipboard.writeText(txt).then(function () { c.textContent = 'Copiado'; setTimeout(function () { c.textContent = 'Copiar'; }, 1600); }, function () { toast('Código: ' + txt); }); }
+    catch (err) { toast('Código: ' + txt); }
+  });
+
+  var viradas = 0, fim = false, escolhidas = [];
+  function reset() {
+    viradas = 0; fim = false; escolhidas = [];
+    var g = $('#grade'); g.innerHTML = '';
+    for (var i = 0; i < 15; i++) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'carta'; b.setAttribute('aria-label', 'Carta ' + (i + 1));
+      b.innerHTML = '<span class="carta-in"><span class="face verso"><span>nouê</span></span><span class="face frente"></span></span>';
+      b.addEventListener('click', vira.bind(null, b, i));
+      g.appendChild(b);
+    }
+    $('#status').textContent = 'Faltam 3 cartas';
+    var r = $('#res'); r.hidden = true; r.innerHTML = '';
+  }
+  function vira(b, i) {
+    if (fim || b.classList.contains('virada')) return;
+    var t = TIERS[viradas];
+    b.querySelector('.frente').innerHTML = '<b>' + valor(t) + '</b><small>' + (t.min ? 'acima de ' + t.min : 'sem mínimo') + '</small>';
+    b.classList.add('virada'); b.disabled = true;
+    b.setAttribute('aria-label', 'Carta ' + (i + 1) + ': ' + valor(t) + ' OFF, ' + regra(t));
+    escolhidas.push(b); viradas++;
+    var falta = 3 - viradas;
+    $('#status').textContent = falta === 2 ? 'Faltam 2 cartas' : falta === 1 ? 'Falta 1 carta' : 'Abrindo...';
+    if (falta > 0) return;
+    fim = true;
+    setTimeout(function () {
+      var bs = $('#grade').children;
+      for (var k = 0; k < bs.length; k++) bs[k].disabled = true;
+      escolhidas.forEach(function (x) { x.classList.add('melhor'); });
+      $('#status').textContent = '3 cartas, 3 cupons, e o 4º de bônus';
+      var r = $('#res'); r.innerHTML = pacote(); r.hidden = false;
+      r.scrollIntoView({ behavior: reduz ? 'auto' : 'smooth', block: 'nearest' });
+    }, reduz ? 50 : 750);
+  }
+  reset();
+})();
+</script>
+</body>
+</html>
